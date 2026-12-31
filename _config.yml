@@ -11,7 +11,7 @@ title                    : "dj."
 title_separator          : "-"
 name                     : &name "DJ Daugherty"
 description              : &description "thinking autonomously.j"
-url                      : https://ddaugher.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
+url                      : https://www.djdaugherty.com # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "ddaugher/ddaugher.github.io"
 teaser                   : "https://unsplash.it/500/300/?random"
@@ -87,7 +87,7 @@ author:
   employer         :
   pubmed           :
   googlescholar    :
-  email            : *email
+  email            : # add your address here to show an email link
   researchgate     :  # example: "https://www.researchgate.net/profile/yourprofile"
   uri              : "https://djdaugherty.com"
   bitbucket        :

@@ -1,0 +1,19 @@
+{%- comment -%} Sets photo_caption from include.name. Used by photos.html. {%- endcomment -%}
+{%- assign words = include.name | replace: "_", "-" | replace: " ", "-" | split: "-" -%}
+{%- assign first_word = words | first | downcase -%}
+{%- assign lead_digits = first_word | remove: "0" | remove: "1" | remove: "2" | remove: "3" | remove: "4" | remove: "5" | remove: "6" | remove: "7" | remove: "8" | remove: "9" -%}
+{%- assign photo_caption = "" -%}
+{%- assign camera = "|img|dsc|dscn|dscf|pxl|image|photo|screenshot|gopr|dji|" -%}
+{%- assign probe = lead_digits | prepend: "|" | append: "|" -%}
+{%- unless camera contains probe and lead_digits != "" -%}
+  {%- if lead_digits == "" -%}
+    {%- assign photo_caption = words | slice: 1, 50 | join: " " -%}
+    {%- assign letters = photo_caption | remove: " " | remove: "0" | remove: "1" | remove: "2" | remove: "3" | remove: "4" | remove: "5" | remove: "6" | remove: "7" | remove: "8" | remove: "9" -%}
+    {%- if letters == "" -%}{%- assign photo_caption = "" -%}{%- endif -%}
+  {%- else -%}
+    {%- assign photo_caption = words | join: " " -%}
+  {%- endif -%}
+  {%- assign cap_first = photo_caption | slice: 0 | upcase -%}
+  {%- assign cap_rest = photo_caption | slice: 1, 500 -%}
+  {%- assign photo_caption = cap_first | append: cap_rest | strip -%}
+{%- endunless -%}

@@ -1,22 +1,11 @@
-# main links links
+# main links
+# Hidden until they have real content: Talks (/talks/), Teaching (/teaching/),
+# Portfolio (/portfolio/), Blog Posts (/year-archive/), CV (/cv/).
+# To bring one back, add it here and remove "published: false" from its file in
+# _pages/ and from the entries it lists.
 main:
   - title: "Publications"
     url: /publications/
 
-  - title: "Talks"
-    url: /talks/    
-
-  - title: "Teaching"
-    url: /teaching/    
-    
-  - title: "Portfolio"
-    url: /portfolio/
-        
-  - title: "Blog Posts"
-    url: /year-archive/
-    
-  - title: "CV"
-    url: /cv/
-    
-  - title: "Guide"
-    url: /markdown/
+  - title: "Photos"
+    url: /photos/
