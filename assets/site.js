@@ -1,10 +1,31 @@
 // Give each photo its true proportions so rows line up without cropping.
-document.querySelectorAll(".shot img").forEach(function (img) {
-  function fit() {
-    if (img.naturalWidth) img.parentNode.style.setProperty("--r", (img.naturalWidth / img.naturalHeight).toFixed(4));
+(function () {
+  var walls = [].slice.call(document.querySelectorAll(".wall")), queued = false;
+
+  // A last row that is at least two-thirds full stretches to the edge; a shorter one keeps its size.
+  function finish() {
+    queued = false;
+    walls.forEach(function (wall) {
+      var css = getComputedStyle(wall), gap = parseFloat(css.columnGap) || 0,
+          room = wall.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight), used = 0;
+      [].forEach.call(wall.children, function (shot) {
+        var w = parseFloat(getComputedStyle(shot).flexBasis) || 0;
+        used = used && used + gap + w <= room ? used + gap + w : w;
+      });
+      wall.style.setProperty("--rest", used / room >= 0.66 ? 0 : 10);
+    });
   }
-  if (img.complete) fit(); else img.addEventListener("load", fit);
-});
+  function soon() { if (!queued) { queued = true; requestAnimationFrame(finish); } }
+
+  document.querySelectorAll(".shot img").forEach(function (img) {
+    function fit() {
+      if (img.naturalWidth) img.parentNode.style.setProperty("--r", (img.naturalWidth / img.naturalHeight).toFixed(4));
+      soon();
+    }
+    if (img.complete) fit(); else img.addEventListener("load", fit);
+  });
+  addEventListener("resize", soon);
+})();
 
 // Full-screen viewer: buttons, arrow keys, swipe.
 (function () {
