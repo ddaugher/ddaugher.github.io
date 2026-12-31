@@ -1,0 +1,8 @@
+{%- comment -%}
+  One image inside a page or post.
+  Usage:  {% raw %}{% include photo.html file="photos/bike.jpg" caption="Day one" %}{% endraw %}
+  file: path under /images/. Optional: caption, alt (defaults to the caption).
+{%- endcomment -%}
+{%- assign photo_src = include.file | prepend: "/images/" | relative_url -%}
+{%- assign photo_alt = include.alt | default: include.caption | default: "" -%}
+<figure class="photo"><a class="image-popup" href="{{ photo_src }}" title="{{ include.caption | escape }}"><img src="{{ photo_src }}" alt="{{ photo_alt | escape }}" loading="lazy"></a>{%- if include.caption -%}<figcaption>{{ include.caption | escape }}</figcaption>{%- endif -%}</figure>
