@@ -1,9 +1,9 @@
-{%- comment -%} Sets photo_caption from include.name. Used by photos.html. {%- endcomment -%}
+{%- comment -%} Sets photo_caption from include.name. Used by photo-link.html. {%- endcomment -%}
 {%- assign words = include.name | replace: "_", "-" | replace: " ", "-" | split: "-" -%}
 {%- assign first_word = words | first | downcase -%}
 {%- assign lead_digits = first_word | remove: "0" | remove: "1" | remove: "2" | remove: "3" | remove: "4" | remove: "5" | remove: "6" | remove: "7" | remove: "8" | remove: "9" -%}
 {%- assign photo_caption = "" -%}
-{%- assign camera = "|img|dsc|dscn|dscf|pxl|image|photo|screenshot|gopr|dji|" -%}
+{%- assign camera = "|cover|img|dsc|dscn|dscf|pxl|image|photo|screenshot|gopr|dji|" -%}
 {%- assign probe = lead_digits | prepend: "|" | append: "|" -%}
 {%- unless camera contains probe and lead_digits != "" -%}
   {%- if lead_digits == "" -%}
