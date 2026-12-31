@@ -1,0 +1,23 @@
+{%- comment -%}
+  Finds every photo in images/photos/. Sets:
+    photos  all of them, by filename      albums  subfolder names
+    cover   the file named "cover", or else the first photo
+{%- endcomment -%}
+{%- assign kinds = "|.jpg|.jpeg|.png|.gif|.webp|" -%}
+{%- assign found = site.static_files | where_exp: "f", "f.path contains '/images/photos/'" | sort: "path" -%}
+{%- assign photos = "" | split: "" -%}
+{%- assign loose = "" | split: "" -%}
+{%- assign albums = "" | split: "" -%}
+{%- assign cover = nil -%}
+{%- for f in found -%}
+  {%- assign kind = f.extname | downcase | prepend: "|" | append: "|" -%}
+  {%- if kinds contains kind -%}
+    {%- assign photos = photos | push: f -%}
+    {%- assign parts = f.path | remove_first: "/images/photos/" | split: "/" -%}
+    {%- if parts.size > 1 -%}{%- assign albums = albums | push: parts[0] -%}{%- else -%}{%- assign loose = loose | push: f -%}{%- endif -%}
+    {%- assign base = f.basename | downcase -%}
+    {%- if base == "cover" and cover == nil -%}{%- assign cover = f -%}{%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign albums = albums | uniq -%}
+{%- if cover == nil -%}{%- assign cover = loose | first | default: photos[0] -%}{%- endif -%}

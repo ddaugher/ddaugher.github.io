@@ -1,20 +1,20 @@
+{%- include photo-files.html -%}
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {%- assign desc = page.description | default: site.description -%}
-  {%- if page.collection == "publications" -%}{%- assign plain = page.excerpt | strip_html | strip_newlines | strip -%}{%- if plain.size > 5 -%}{%- assign desc = plain | truncate: 160 -%}{%- endif -%}{%- endif -%}
-  {%- if page.url == "/" -%}{%- assign head_title = site.title -%}{%- else -%}{%- assign head_title = page.title | append: " | " | append: site.title -%}{%- endif %}
-  <title>{{ head_title | escape }}</title>
-  <meta name="description" content="{{ desc | escape }}">
+  <title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.title | escape }}</title>
+  <meta name="description" content="{{ site.description | escape }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
-  <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
-  <meta property="og:description" content="{{ desc | escape }}">
+  <meta property="og:title" content="{{ site.title | escape }}">
+  <meta property="og:description" content="{{ site.description | escape }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
-  <meta property="og:type" content="{% if page.collection == 'publications' %}article{% else %}website{% endif %}">
-  <meta property="og:image" content="{{ '/images/share.png' | absolute_url }}">
+  <meta property="og:type" content="website">
+  {%- if cover %}
+  <meta property="og:image" content="{{ cover.path | absolute_url }}">
   <meta name="twitter:card" content="summary_large_image">
+  {%- endif %}
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="{{ '/images/icon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{{ '/images/icon-180.png' | relative_url }}">
@@ -22,26 +22,26 @@
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
 </head>
 <body>
-  <a class="skip" href="#content">Skip to content</a>
+  <a class="skip" href="#content">Skip to photos</a>
   <header class="bar">
-    <a class="mark" href="{{ '/' | relative_url }}" aria-label="DJ Daugherty, home">dj.</a>
-    <nav aria-label="Main">
-      <a href="{{ '/publications/' | relative_url }}"{% if page.url contains '/publications/' %} aria-current="page"{% endif %}>Writing</a>
-      <a href="{{ '/photos/' | relative_url }}"{% if page.url == '/photos/' %} aria-current="page"{% endif %}>Photos</a>
-      <a href="{{ '/#about' | relative_url }}">About</a>
+    {% if page.url == "/" %}<h1 class="name"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></h1>{% else %}<p class="name"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></p>{% endif %}
+    {%- if albums.size > 0 %}
+    <nav aria-label="Albums">
+      {%- for album in albums %}
+      <a href="{{ '/' | relative_url }}#{{ album | slugify }}">{{ album | replace: "-", " " | replace: "_", " " | capitalize }}</a>
+      {%- endfor %}
     </nav>
+    {%- endif %}
   </header>
   <main id="content">
 {{ content }}
   </main>
   <footer class="foot">
-    <p>&copy; {{ site.time | date: "%Y" }} {{ site.author.name }}</p>
-    <ul>
-      <li><a href="mailto:{{ site.author.email }}">Email</a></li>
-      <li><a href="https://github.com/{{ site.author.github }}">GitHub</a></li>
-      <li><a href="https://twitter.com/{{ site.author.twitter }}">Twitter</a></li>
-      <li><a href="https://instagram.com/{{ site.author.instagram }}">Instagram</a></li>
-    </ul>
+    <p>&copy; {{ site.time | date: "%Y" }} {{ site.title }}</p>
+    <p>
+      {%- if site.email %}<a href="mailto:{{ site.email }}">Email</a>{% endif %}
+      {% if site.instagram %}<a href="https://instagram.com/{{ site.instagram }}">Instagram</a>{% endif -%}
+    </p>
   </footer>
   <script src="{{ '/assets/site.js' | relative_url }}" defer></script>
 </body>

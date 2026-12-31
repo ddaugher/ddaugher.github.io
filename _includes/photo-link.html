@@ -1,0 +1,2 @@
+{%- include photo-caption.html name=include.file.basename -%}
+<a class="{{ include.class | default: 'shot' }}" href="{{ include.file.path | relative_url }}" title="{{ photo_caption | escape }}"><img src="{{ include.file.path | relative_url }}" alt="{{ photo_caption | default: 'Untitled photograph' | escape }}"{% unless include.eager %} loading="lazy"{% endunless %}></a>

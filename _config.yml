@@ -1,38 +1,14 @@
 # ---- Your details ----
 title: DJ Daugherty
-tagline: Thinking autonomously.
-description: DJ Daugherty is the CTO of augustwenty. He writes about leading software teams and the practices that make them good.
-author:
-  name: DJ Daugherty
-  email: ddaugher@gmail.com
-  avatar: https://en.gravatar.com/userimage/18369920/6757a7b34de226b502bda2bd9f5a7059.png
-  github: ddaugher
-  twitter: ddaugher
-  instagram: ddaugher
-
-# Comments load only when a reader asks for them. Leave blank to turn them off.
-disqus: djdaugherty
+description: Photographs by DJ Daugherty.
+email: ddaugher@gmail.com
+instagram: ddaugher
 
 # ---- Site setup ----
 url: https://www.djdaugherty.com
 baseurl: ""
-timezone: America/New_York
-permalink: /:title/
-
-collections:
-  publications:
-    output: true
-    permalink: /:collection/:path/
-
-defaults:
-  - scope:
-      path: ""
-      type: publications
-    values:
-      layout: article
 
 plugins:
-  - jekyll-feed
   - jekyll-redirect-from
   - jekyll-sitemap
 

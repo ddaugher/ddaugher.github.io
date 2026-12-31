@@ -1,0 +1,26 @@
+---
+layout: default
+redirect_from:
+  - /photos/
+  - /about/
+  - /about.html
+  - /publications/
+---
+{%- include photo-files.html -%}
+{%- if photos.size == 0 -%}
+<p class="empty">The first photographs are on their way.</p>
+{%- else -%}
+{% include photo-link.html file=cover class="cover" eager=true %}
+<div class="wall">
+{%- for f in loose -%}{%- if f.path != cover.path -%}{% include photo-link.html file=f %}{%- endif -%}{%- endfor -%}
+</div>
+{%- for album in albums -%}
+{%- assign folder = album | prepend: "/images/photos/" | append: "/" %}
+<section id="{{ album | slugify }}">
+  <h2>{{ album | replace: "-", " " | replace: "_", " " | capitalize }}</h2>
+  <div class="wall">
+  {%- for f in photos -%}{%- if f.path contains folder and f.path != cover.path -%}{% include photo-link.html file=f %}{%- endif -%}{%- endfor -%}
+  </div>
+</section>
+{%- endfor -%}
+{%- endif -%}
