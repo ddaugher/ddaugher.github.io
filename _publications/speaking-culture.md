@@ -1,5 +1,4 @@
 ---
-layout: single
 title: Speaking Culture
 excerpt: "Is there value in encouraging your employees to speak publically?"
 tags: []

@@ -1,0 +1,11 @@
+<ul class="list">
+{%- assign docs = site.publications | reverse -%}
+{%- for doc in docs -%}
+  {%- assign blurb = doc.excerpt | strip_html | strip_newlines | strip %}
+  <li><a href="{{ doc.url | relative_url }}">
+    <span class="list-title">{{ doc.title }}</span>
+    {%- if blurb.size > 5 %}<span class="list-blurb">{{ blurb | truncate: 130 }}</span>{% endif %}
+    <span class="list-meta">{% include article-meta.html doc=doc %}</span>
+  </a></li>
+{%- endfor %}
+</ul>

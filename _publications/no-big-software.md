@@ -1,5 +1,4 @@
 ---
-layout: single
 title: "No Big Software"
 excerpt: "..."
 tags:

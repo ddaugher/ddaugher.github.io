@@ -1,5 +1,4 @@
 ---
-layout: single
 title: What Makes a Good Tech Lead
 excerpt: "and can a tech lead be great?"
 tags: 

@@ -1,5 +1,4 @@
 ---
-layout: single
 title: "The Excursus."
 excerpt: "..."
 tags:

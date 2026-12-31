@@ -1,5 +1,4 @@
 ---
-layout: single
 title: The Chartus Praxis
 excerpt: "the chart of practices"
 comments: true
@@ -39,8 +38,7 @@ size of three sheets of flip chart paper)
 
 ### The Universe
 <figure class="half">
-  <a href="/images/chartus_praxis/beginning_chartus_praxis.png"><img src="/images/chartus_praxis/beginning_chartus_praxis.png"></a>
-  <figcaption></figcaption>
+  <a href="/images/chartus_praxis/beginning_chartus_praxis.png"><img src="/images/chartus_praxis/beginning_chartus_praxis.png" alt="Two overlapping circles labeled Team Practices, Engineering Practices and Both"></a>
 </figure>
 
 ## Preparation
@@ -69,24 +67,20 @@ Mark the card with dots (or stars, or whatever). Then of those few cards, have t
 (they could have a card selected as #1 in each section depending on their state) to focus on.
 
 <figure class="half">
-  <a href="/images/chartus_praxis/chartus_praxis_with_lines.png"><img src="/images/chartus_praxis/chartus_praxis_with_lines.png"></a>
-  <figcaption></figcaption>
+  <a href="/images/chartus_praxis/chartus_praxis_with_lines.png"><img src="/images/chartus_praxis/chartus_praxis_with_lines.png" alt="The same circles crossed by a blue and a green line, with a legend: Not on Radar, Trying not yet Embraced, Embedded in Team DNA"></a>
 </figure>
 
 <figure class="half">
-  <a href="/images/chartus_praxis/practices.jpg"><img src="/images/chartus_praxis/practices.jpg"></a>
-  <figcaption></figcaption>
+  <a href="/images/chartus_praxis/practices.jpg"><img src="/images/chartus_praxis/practices.jpg" alt="Practice cards on sticky notes placed inside two hand-drawn circles"></a>
 </figure>
 
 
 <figure class="half">
-  <a href="/images/chartus_praxis/practices_post_client.jpg"><img src="/images/chartus_praxis/practices_post_client.jpg"></a>
-  <figcaption></figcaption>
+  <a href="/images/chartus_praxis/practices_post_client.jpg"><img src="/images/chartus_praxis/practices_post_client.jpg" alt="Practice cards sorted into three bands across the circles, some marked with pink and green notes"></a>
 </figure>
 
 <figure class="half">
-  <a href="/images/chartus_praxis/practices_post_pillar.jpg"><img src="/images/chartus_praxis/practices_post_pillar.jpg"></a>
-  <figcaption></figcaption>
+  <a href="/images/chartus_praxis/practices_post_pillar.jpg"><img src="/images/chartus_praxis/practices_post_pillar.jpg" alt="Practice cards on a whiteboard, most of them above the top line"></a>
 </figure>
 
 ## Conclusion

@@ -1,0 +1,5 @@
+{%- comment -%} Date (when the article has one) and reading time. Jekyll can give undated files the build time as a date; that is ignored. {%- endcomment -%}
+{%- assign stamp = include.doc.date | date: "%s" -%}{%- assign build = site.time | date: "%s" -%}
+{%- assign mins = include.doc.content | strip_html | number_of_words | divided_by: 220 -%}{%- if mins < 1 -%}{%- assign mins = 1 -%}{%- endif -%}
+{%- if include.doc.date and stamp != build -%}<time datetime="{{ include.doc.date | date: '%Y-%m-%d' }}">{% if include.long %}{{ include.doc.date | date: "%B %Y" }}{% else %}{{ include.doc.date | date: "%Y" }}{% endif %}</time>, {% endif -%}
+{{ mins }} minute read

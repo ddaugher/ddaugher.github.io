@@ -1,5 +1,4 @@
 ---
-layout: single
 title: Spikes
 excerpt: "why are spikes so difficult to understand?"
 tags: []

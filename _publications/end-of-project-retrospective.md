@@ -1,5 +1,4 @@
 ---
-layout: single
 title: "End-of-project-retrospective"
 tags:
   - retrospective
