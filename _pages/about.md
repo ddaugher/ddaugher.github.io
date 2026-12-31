@@ -19,7 +19,7 @@ Outside of work, DJ can usually be found on two wheels—bicycling or motorcycli
 Questions?
 ------
 
-Find a bug or not quite sure how something works? By all means ping me on Twitter @ddaugher or email me.
+Find a bug or not quite sure how something works? By all means ping me on Twitter @ddaugher or [email me](mailto:ddaugher@gmail.com).
 
 ---
 
