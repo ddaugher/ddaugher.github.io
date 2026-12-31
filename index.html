@@ -10,17 +10,32 @@ redirect_from:
 {%- if photos.size == 0 -%}
 <p class="empty">The first photographs are on their way.</p>
 {%- else -%}
-{% include photo-link.html file=cover class="cover" eager=true %}
-<div class="wall">
-{%- for f in loose -%}{%- if f.path != cover.path -%}{% include photo-link.html file=f %}{%- endif -%}{%- endfor -%}
-</div>
-{%- for album in albums -%}
-{%- assign folder = album | prepend: "/images/photos/" | append: "/" %}
-<section id="{{ album | slugify }}">
-  <h2>{{ album | replace: "-", " " | replace: "_", " " | capitalize }}</h2>
-  <div class="wall">
-  {%- for f in photos -%}{%- if f.path contains folder and f.path != cover.path -%}{% include photo-link.html file=f %}{%- endif -%}{%- endfor -%}
+<section class="stage" id="stage" aria-label="Photo viewer">
+  <div class="room">
+    <img class="print under" alt=""><img class="print over" alt="">
+    <canvas aria-hidden="true"></canvas>
   </div>
+  <div class="label">
+    <h2 aria-live="polite"></h2>
+    <p class="turn"><span class="count"></span><button type="button" class="prev">Previous</button><button type="button" class="next">Next</button></p>
+  </div>
+  <p class="hint">Drag the photo. Its pixels become the next one.</p>
+  <div class="strips" role="group" aria-label="Choose a photo by its colors"></div>
 </section>
-{%- endfor -%}
+
+<div class="all" id="all">
+  <h2 class="heading">All photos</h2>
+  <div class="wall">
+  {% if loose.size > 0 %}{% for f in loose %}{% include photo-link.html file=f %}{% endfor %}{% endif %}
+  </div>
+  {%- for album in albums -%}
+  {%- assign folder = album | prepend: "/images/photos/" | append: "/" %}
+  <section id="{{ album | slugify }}">
+    <h2 class="heading">{{ album | replace: "-", " " | replace: "_", " " | capitalize }}</h2>
+    <div class="wall">
+    {%- for f in photos -%}{%- if f.path contains folder -%}{% include photo-link.html file=f %}{%- endif -%}{%- endfor -%}
+    </div>
+  </section>
+  {%- endfor -%}
+</div>
 {%- endif -%}
