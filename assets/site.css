@@ -28,9 +28,9 @@ a{color:inherit}
 .wall{display:flex;flex-wrap:wrap;gap:var(--gap);padding:var(--gap) var(--edge) 0}
 .wall:empty{display:none}
 .wall::after{content:"";flex:10 1 0}
-.shot{--r:1.5;flex:var(--r) 1 calc(var(--r)*var(--tall));aspect-ratio:var(--r);min-width:0;max-width:calc(var(--r)*var(--tall)*1.6);background:#eee}
+.shot{--r:1.5;flex:var(--r) 1 calc(var(--r)*var(--tall));aspect-ratio:var(--r);min-width:0;background:#eee}
 .shot img{display:block;width:100%;height:100%;object-fit:cover}
-@media(max-width:36rem){.shot{flex:0 0 100%;max-width:none}.wall::after{display:none}}
+@media(max-width:36rem){.shot{flex:0 0 100%}.wall::after{display:none}}
 
 section{padding-top:clamp(3rem,7vw,6rem)}
 h2{margin:0;padding:0 var(--edge) .35rem;font-size:clamp(1.6rem,3.4vw,2.75rem);font-weight:680;font-stretch:118%;letter-spacing:-.03em;line-height:1.1}
